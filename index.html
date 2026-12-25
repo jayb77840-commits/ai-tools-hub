@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jay Bhai AI Hub – Best AI Tools & Creator Picks</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #101726;
+      --card-border: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #00f5ff;
+      --pink: #ff2a85;
+      --green: #10b981;
+      --amber: #f59e0b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #131b31 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+    }
+
+    header {
+      text-align: center;
+      padding: 28px 12px 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, var(--pink), var(--cyan));
+      color: #050811;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 6vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    h1 span { color: var(--cyan); }
+
+    .subtitle {
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto;
+      font-size: 15px;
+    }
+
+    .featured-section {
+      margin: 24px 0 32px;
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255,42,133,0.12), rgba(0,245,255,0.10));
+      border: 1px solid rgba(0,245,255,0.3);
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+
+    .search-box:focus { border-color: var(--cyan); }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--cyan);
+      color: #050811;
+      border-color: var(--cyan);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(0,245,255,0.45);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .icon { font-size: 26px; }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .tag.freemium { background: rgba(16,185,129,0.18); color: #34d399; }
+    .tag.paid { background: rgba(245,158,11,0.18); color: #fbbf24; }
+    .tag.featured { background: rgba(255,42,133,0.22); color: #ff6aa8; }
+
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13.5px;
+      background: linear-gradient(90deg, #00c6ff, var(--cyan));
+      color: #050811;
+      transition: opacity 0.2s;
+    }
+
+    .btn.secondary {
+      background: linear-gradient(90deg, var(--pink), #ff8a00);
+      color: #fff;
+    }
+
+    .btn:hover { opacity: 0.9; }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 32px 0;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Curated for Creators</div>
+      <h1>Jay Bhai <span>AI Tools Hub</span></h1>
+      <p class="subtitle">
+        Reels, YouTube Shorts, voiceover aur productivity ke best AI tools — ek hi jagah par.
+      </p>
+    </header>
+
+    <!-- Featured Own Products (Direct INR via Topmate) -->
+    <section class="featured-section">
+      <div class="section-title">Featured Picks by Jay Bhai</div>
+      <div class="featured-grid">
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <span class="icon">📘</span>
+              <span class="tag featured">Digital Guide</span>
+            </div>
+            <h3>5-Chapter Creator Guide PDF</h3>
+            <p>Digital content, growth aur AI workflows ka step-by-step guide. Instant download.</p>
+          </div>
+          <a href="https://topmate.io/jay_bhai/2480506" target="_blank" rel="noopener" class="btn secondary">Get Guide →</a>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <span class="icon">🚗</span>
+              <span class="tag featured">Android Game</span>
+            </div>
+            <h3>Night Drift India 3D (APK)</h3>
+            <p>Mumbai Expressway & Neon Nagar Highway par smooth drift. Full unlimited version ₹49 mein.</p>
+          </div>
+          <a href="https://topmate.io/jay_bhai/2482368" target="_blank" rel="noopener" class="btn secondary">Buy Full APK – ₹49 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Category Filters -->
+    <div class="controls">
+      <input type="text" id="searchInput" class="search-box" placeholder="Search AI tool (e.g., voice, video, shorts, PPT)..." />
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="video">Video & Reels</button>
+        <button class="filter-btn" data-filter="voice">Voice & Audio</button>
+        <button class="filter-btn" data-filter="writing">Writing & PPT</button>
+        <button class="filter-btn" data-filter="freemium">Free / Freemium</button>
+      </div>
+    </div>
+
+    <!-- AI Tools Grid -->
+    <div class="grid" id="toolsGrid"></div>
+    <p class="empty" id="emptyMsg">Koi tool nahi mila — dusra keyword try karo.</p>
+
+    <footer>
+      <p>Made by Jay Bhai • Affiliate links may earn a small commission at no extra cost to you.</p>
+    </footer>
+  </div>
+
+  <script>
+    // Apne affiliate links yahan "url" mein paste kar dena
+    const tools = [
+      {
+        name: "ElevenLabs",
+        icon: "🎙️",
+        category: "voice",
+        pricing: "freemium",
+        desc: "Realistic AI voiceovers (Hindi & English) Reels, Shorts aur YouTube videos ke liye.",
+        url: "https://elevenlabs.io/"
+      },
+      {
+        name: "OpusClip",
+        icon: "🎬",
+        category: "video",
+        pricing: "freemium",
+        desc: "Lambe videos se automatically viral vertical Shorts aur Reels clips banata hai.",
+        url: "https://www.opus.pro/"
+      },
+      {
+        name: "HeyGen",
+        icon: "🧑‍💻",
+        category: "video",
+        pricing: "freemium",
+        desc: "Text script se AI avatar talking-head videos aur multi-language dubbing.",
+        url: "https://www.heygen.com/"
+      },
+      {
+        name: "Descript",
+        icon: "✂️",
+        category: "video",
+        pricing: "freemium",
+        desc: "Video editing bilkul text document ki tarah — auto captions aur filler word removal.",
+        url: "https://www.descript.com/"
+      },
+      {
+        name: "Gamma",
+        icon: "📊",
+        category: "writing",
+        pricing: "freemium",
+        desc: "Sirf ek prompt se stunning presentations, PPTs, docs aur mini websites banao.",
+        url: "https://gamma.app/"
+      },
+      {
+        name: "Notion AI",
+        icon: "📝",
+        category: "writing",
+        pricing: "freemium",
+        desc: "Notes, content calendar, scripts aur daily planning ek hi workspace mein AI ke saath.",
+        url: "https://www.notion.so/product/ai"
+      }
+    ];
+
+    const grid = document.getElementById("toolsGrid");
+    const searchInput = document.getElementById("searchInput");
+    const emptyMsg = document.getElementById("emptyMsg");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+
+    let activeFilter = "all";
+
+    function renderTools() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = tools.filter(t => {
+        const matchFilter =
+          activeFilter === "all" ||
+          t.category === activeFilter ||
+          (activeFilter === "freemium" && t.pricing === "freemium");
+        const matchSearch =
+          t.name.toLowerCase().includes(q) ||
+          t.desc.toLowerCase().includes(q) ||
+          t.category.toLowerCase().includes(q);
+        return matchFilter && matchSearch;
+      });
+
+      grid.innerHTML = filtered.map(t => `
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <span class="icon">${t.icon}</span>
+              <span class="tag ${t.pricing}">${t.pricing}</span>
+            </div>
+            <h3>${t.name}</h3>
+            <p>${t.desc}</p>
+          </div>
+          <a href="${t.url}" target="_blank" rel="noopener" class="btn">Try Tool →</a>
+        </div>
+      `).join("");
+
+      emptyMsg.style.display = filtered.length === 0 ? "block" : "none";
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        renderTools();
+      });
+    });
+
+    searchInput.addEventListener("input", renderTools);
+    renderTools();
+  </script>
+</body>
+</html>
